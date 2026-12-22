@@ -1,13 +1,14 @@
 # Build a minimal Java 17 runtime with only the modules needed by the server.
-FROM eclipse-temurin:17-jdk-alpine AS jre-builder
+FROM alpine:3.22 AS jre-builder
 
-RUN jlink \
-    --add-modules java.base,java.logging,java.management,java.naming,jdk.httpserver,jdk.unsupported,jdk.crypto.ec \
-    --strip-debug \
-    --no-header-files \
-    --no-man-pages \
-    --compress=2 \
-    --output /opt/jre
+RUN apk add --no-cache openjdk17-jdk binutils && \
+    jlink \
+        --add-modules java.base,java.logging,java.management,java.naming,jdk.httpserver,jdk.unsupported,jdk.crypto.ec \
+        --strip-debug \
+        --no-header-files \
+        --no-man-pages \
+        --compress=2 \
+        --output /opt/jre
 
 FROM alpine:3.22 AS builder
 
