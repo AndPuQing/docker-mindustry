@@ -6,10 +6,19 @@ on:
     paths:
       - 'README.md'
       - '.github/workflows/readme-updater.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-updater
+  cancel-in-progress: true
 
 jobs:
   sync-readme:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4

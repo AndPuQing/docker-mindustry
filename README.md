@@ -8,6 +8,8 @@ Mindustry is a hybrid tower-defense sandbox factory game. Create elaborate suppl
 
 ## Usage
 
+Images are published to Docker Hub (`anderpuqing/mindustry`) and GitHub Container Registry (`ghcr.io/andpuqing/docker-mindustry`). The examples below use Docker Hub; replace the image name with the GHCR one if you prefer GitHub.
+
 ### Docker cli
 
 ```sh
@@ -61,8 +63,6 @@ The server will host a game the next time you start the container (as long as yo
 
 ## Tagging
 
-There are two types of container tags used on this image: `latest` and `stable`; these are in addition to the specific version of the server which can always be picked instead and are **recommended**.
+There are two moving tags used on this image: `latest` (latest stable release) and `beta` (latest release, including pre-releases); these are in addition to specific versions of the server which can always be picked instead and are **recommended**.
 
-In case specific versions are too granular for you, I would recommend to use `stable` instead of `latest` if you are looking for the **latest stable** version of the image, which will likely run the same version of the game client that you start from Steam.
-
-The `latest` tag instead runs the **latest pre-release** version that you can find on the [Github releases page](https://github.com/Anuken/Mindustry/releases) of the game, run this version of the image only if you are sure that you're using the latest pre-release game client.
+In case specific versions are too granular for you, use `latest` if you want the latest stable version of the server, or `beta` if you want to try the newest release (including pre-releases).
