@@ -1,5 +1,5 @@
 # Build a minimal Java 17 runtime with only the modules needed by the server.
-FROM alpine:3.22 AS jre-builder
+FROM alpine:3.25 AS jre-builder
 
 RUN apk add --no-cache openjdk17-jdk binutils && \
     jlink \
@@ -10,7 +10,7 @@ RUN apk add --no-cache openjdk17-jdk binutils && \
         --compress=2 \
         --output /opt/jre
 
-FROM alpine:3.22 AS builder
+FROM alpine:3.25 AS builder
 
 ARG VERSION
 RUN if [ -z "$VERSION" ]; then echo "VERSION build-arg is required" >&2; exit 1; fi
@@ -26,7 +26,7 @@ RUN set -eu; \
         sleep 5; \
     done
 
-FROM alpine:3.22
+FROM alpine:3.25
 
 ARG VERSION
 LABEL maintainer="AndPuQing <me@puqing.work>" \
